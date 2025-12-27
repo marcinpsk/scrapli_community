@@ -20,7 +20,8 @@ async def default_async_on_open(conn: AsyncNetworkDriver) -> None:
         N/A
     """
     # Disable pager for command output
-    await conn.send_command(command="terminal length 0")
+    # ArcOS uses 'paginate false' instead of 'terminal length 0'
+    await conn.send_command(command="paginate false")
 
 
 async def default_async_on_close(conn: AsyncNetworkDriver) -> None:
