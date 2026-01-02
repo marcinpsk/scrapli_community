@@ -26,10 +26,14 @@ DEFAULT_PRIVILEGE_LEVELS = {
     "privilege_exec": (
         PrivilegeLevel(
             # ArcOS prompts are customizable via 'system cli oper-prompt'
-            # Default: hostname# or hostname>
-            # Custom example: root:LAB:Arrcus-TA-standalone:exec>
-            # Pattern matches any line ending with # or > (but not config mode)
-            pattern=r"^[^\r\n\(]+[#>]\s*$",
+            # Default patterns:
+            #   hostname# or hostname>
+            #   root:LAB:Arrcus-TA-standalone:exec>
+            # Custom prompt patterns (spaces and special chars allowed):
+            #   root @LAB-S9700-53Dx:Arrcus-TA-standalone:exec #
+            # Pattern: any chars (including spaces) ending with # or > at line end
+            # Must NOT contain (config to distinguish from config mode
+            pattern=r"^(?:(?!\(config).)*[#>]\s*$",
             name="privilege_exec",
             previous_priv="",
             deescalate="",
@@ -43,8 +47,9 @@ DEFAULT_PRIVILEGE_LEVELS = {
             # Config prompt customizable via 'system cli config-prompt'
             # Default: hostname(config)# or hostname(config-xxx)#
             # Custom example: root@Arrcus-TA-standalone(config)#
-            # Pattern matches lines with (config...) ending with #
-            pattern=r"^[^\r\n]+\(config[^\)]*\)[#>]\s*$",
+            # Pattern matches lines with (config...) ending with # or >
+            # Allows spaces anywhere in prompt
+            pattern=r"^.*\(config[^\)]*\)\s*[#>]\s*$",
             name="configuration",
             previous_priv="privilege_exec",
             deescalate="exit",
