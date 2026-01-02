@@ -53,7 +53,7 @@ DEFAULT_PRIVILEGE_LEVELS = {
             name="configuration",
             previous_priv="privilege_exec",
             deescalate="exit",
-            escalate="configure",
+            escalate="config",  # ArcOS uses 'config', not 'configure'
             escalate_auth=False,
             escalate_prompt="",
         )
@@ -73,6 +73,7 @@ SCRAPLI_PLATFORM = {
             "% Invalid input",
             "% Incomplete command",
             "% Unknown command",
+            "syntax error:",
             "Error:",
             "error:",
         ],
